@@ -146,7 +146,7 @@
     });
     const openOrder = link('コード・数量を入力して秋月を開く', storeUrl);
     actions.append(openOrder, copy, link('秋月の買い物かごを確認', cartUrl));
-    const instructions = element('p', '秋月の入力欄を確認し、「買い物かごに入れる」を1回押して確認画面で承認します。入力欄が空なら、一括コピーして貼り付けてください。送信後はかごの商品・数量・小計を確認します。同じ内容を再送信すると数量が加算されます。', 'explanation');
+    const instructions = element('p', '秋月の入力欄を確認し、「買い物かごに入れる」を1回押して確認ダイアログを承認します。商品ごとの注意画面が出たら内容を確認します。入力欄が空なら一括コピーして貼り付けてください。送信後はかごの商品・数量・小計を確認します。同じ内容を再送信すると数量が加算されます。', 'explanation');
     const omitted = element('details', undefined, 'small-parts');
     const omittedSummary = element('summary');
     const omittedList = element('ul');
