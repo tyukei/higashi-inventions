@@ -68,7 +68,7 @@
     });
     parts.push(...(corrections.add || []).map(part => purchasePart(...part)));
     const candidates = project.workbench.candidates.map(candidate => ({ ...candidate, offer: withCurrentPrice(candidate.offer) }));
-    return { ...project, parts, workbench: { ...project.workbench, candidates } };
+    return { ...project, parts, workbench: { ...project.workbench, ...corrections.workbench, candidates } };
   }
 
   function audit(project) {

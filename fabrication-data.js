@@ -215,6 +215,10 @@ window.FABRICATION_BOM = {
     },
   },
   20: {
+    workbench: {
+      next: '圧電素子の型番と秋月以外の調達を確認する',
+      hold: '受動圧電ディスクは型番未確定。秋月114653は販売終了。同一メーカーのAO3400AはDigiKeyの商品ページで販売単位、在庫と送料を確認してください。',
+    },
     codes: { 3: '113240', 8: '111795', 9: '111798', 12: '107542', 13: '117576', 14: '107541' },
     replace: {
       0: { url: 'https://www.digikey.jp/ja/products/detail/microchip-technology/ATTINY1614-SSNR/7354424', hold: 'ATtiny1614-SSNRの秋月同一品を公式検索で確認できず。SOIC-14 150milを別店舗で確認' },
