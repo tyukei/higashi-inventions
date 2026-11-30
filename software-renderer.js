@@ -1,0 +1,18 @@
+// Canvas fallback for browsers where WebGL is disabled. Geometry and camera remain 3D.
+import * as THREE from 'three';
+export class SoftwareRenderer{
+ constructor(){this.domElement=document.createElement('canvas');this.ctx=this.domElement.getContext('2d');if(!this.ctx)throw Error('Canvas unavailable');this.width=800;this.height=420;this.cache=new WeakMap();this.active=false;this.frame=0;}
+ setPixelRatio(){} setClearColor(){}
+ setSize(w,h){this.width=Math.round(w);this.height=Math.round(h);this.domElement.width=this.width;this.domElement.height=this.height;}
+ setAnimationLoop(callback){this.active=!!callback;cancelAnimationFrame(this.frame);if(!callback)return;let last=0;const tick=t=>{if(!this.active)return;if(t-last>90){callback();last=t;}this.frame=requestAnimationFrame(tick);};this.frame=requestAnimationFrame(tick);}
+ render(scene,camera){const ctx=this.ctx,w=this.width,h=this.height;ctx.fillStyle='#ffffff';ctx.fillRect(0,0,w,h);scene.updateMatrixWorld(true);camera.updateMatrixWorld(true);const projection=new THREE.Matrix4().multiplyMatrices(camera.projectionMatrix,camera.matrixWorldInverse),matrix=projection.elements,triangles=[];
+  scene.traverse(object=>{if(!object.isMesh||!object.visible)return;const matrix=new THREE.Matrix4().multiplyMatrices(projection,object.matrixWorld).elements;let saved=this.cache.get(object);if(!saved){const geometry=object.geometry,positions=geometry.attributes.position,index=geometry.index,materials=Array.isArray(object.material)?object.material:[object.material],m=object.matrixWorld;const vertices=[];const v=new THREE.Vector3();for(let i=0;i<positions.count;i++){v.fromBufferAttribute(positions,i);vertices.push([v.x,v.y,v.z]);}
+    const faces=[],groups=geometry.groups;for(let i=0;i<(index?index.count:positions.count);i+=3){const a=index?index.getX(i):i,b=index?index.getX(i+1):i+1,c=index?index.getX(i+2):i+2;const A=vertices[a],B=vertices[b],C=vertices[c];if(!A||!B||!C)continue;const normal=new THREE.Vector3().subVectors(new THREE.Vector3(...B),new THREE.Vector3(...A)).cross(new THREE.Vector3().subVectors(new THREE.Vector3(...C),new THREE.Vector3(...A))).normalize();let material=materials[0];if(materials.length>1){const group=groups.find(g=>i>=g.start&&i<g.start+g.count);material=materials[group?.materialIndex||0]||material;}
+     const col=material.color||new THREE.Color(.6,.7,.65),shade=.42+.58*Math.abs(normal.dot(new THREE.Vector3(.3,.7,.8).normalize()));const channel=x=>Math.round(255*THREE.MathUtils.clamp(Math.sqrt(x*shade),0,1));faces.push([a,b,c,`rgb(${channel(col.r)},${channel(col.g)},${channel(col.b)})`,material.opacity??1]);}
+    saved={vertices,faces};this.cache.set(object,saved);}
+   const projected=saved.vertices.map(([x,y,z])=>{const q=matrix[3]*x+matrix[7]*y+matrix[11]*z+matrix[15];return [(matrix[0]*x+matrix[4]*y+matrix[8]*z+matrix[12])/q*w/2+w/2,-(matrix[1]*x+matrix[5]*y+matrix[9]*z+matrix[13])/q*h/2+h/2,(matrix[2]*x+matrix[6]*y+matrix[10]*z+matrix[14])/q,q];});
+   for(const [ia,ib,ic,color,alpha] of saved.faces){const a=projected[ia],b=projected[ib],c=projected[ic];if(a[3]<=0||b[3]<=0||c[3]<=0)continue;if(Math.max(a[0],b[0],c[0])<0||Math.min(a[0],b[0],c[0])>w||Math.max(a[1],b[1],c[1])<0||Math.min(a[1],b[1],c[1])>h)continue;triangles.push([a,b,c,color,alpha,(a[2]+b[2]+c[2])/3]);}
+  });triangles.sort((a,b)=>b[5]-a[5]);for(const [a,b,c,color,alpha] of triangles){ctx.globalAlpha=alpha;ctx.fillStyle=color;ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.lineTo(c[0],c[1]);ctx.closePath();ctx.fill();}ctx.globalAlpha=1;
+ }
+ dispose(){this.setAnimationLoop(null);this.cache=new WeakMap();}forceContextLoss(){}
+}

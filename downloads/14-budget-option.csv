@@ -1,0 +1,16 @@
+﻿案,維持,仕様変更・確認,淡水用TDSメーターへの置換では海水測定範囲を満たさない。校正液と温度測定も省略しない。
+品名,数量,下限JPY,上限JPY,仕様,価格根拠,資料
+XIAO ESP32C3,1,1122,1122,在庫表示あり。公式寸法21x17.8mmを採用,資料記載単価 ¥1122,https://www.switch-science.com/products/8348
+DFRobot DFR0300-H K=10,1,14515,14515,再入荷待ち表示。42x32mm。K=1版は不可,資料記載単価 ¥14515,https://jp.robotshop.com/products/gravity-analog-electrical-conductivity-sensor-meter-k10
+Seeed 101990019 DS18B20 防水プローブ,1,1552,1552,取寄・納期要確認。Groveプルアップ内蔵の場合R3省略,資料記載単価 ¥1552,https://www.marutsu.co.jp/GoodsDetail.jsp?salesGoodsCode=3758345
+秋月103231 Cタイプ両面ユニバーサル基板,1,160,160,72x47mm、厚1.6mm、穴径3.2mm、穴間66x41mm,資料記載単価 ¥160,https://akizukidenshi.com/catalog/g/g103231/
+10kΩ 1% 1/4W,2,40,40,EC出力を1/2分圧,概算20,https://akizukidenshi.com/
+4.7kΩ 1/4W,1,10,10,温度DQプルアップ。プローブ側に内蔵なら省略,概算10,https://akizukidenshi.com/
+100nF 50V 積層セラミック,2,80,80,C1 ADC-GND、C2 3V3-GND,概算40,https://akizukidenshi.com/
+10uF 10V以上 電解,1,30,30,+端子3V3、-端子GND,概算30,https://akizukidenshi.com/
+2.54mm 1x3ピンヘッダ / 配線直付け,2,200,200,Gravity/Grove付属ケーブルを必要に応じ変換。ピン順は文字で照合,概算100,https://akizukidenshi.com/
+2.54mm 1x7ソケット + ピンヘッダ,2,300,300,左右列間15.24mm、XIAOを差し込んで仮固定後はんだ付け,概算150,https://akizukidenshi.com/
+M3x8ねじ8本・ナイロンワッシャ4個・2mm絶縁フォームテープ,1,500,500,蓋4本/基板4本。印刷下穴は必要に応じM3タップ,概算500,
+被覆線・ケーブル結束材・PETG約180g,1,1000,1000,材料消費量はスライサで確認,概算1000,
+USB-Cケーブル・5V USB電源/モバイルバッテリー,1,0,0,内蔵電池なし。低負荷自動停止しないもの,手持ち利用,
+導電率標準液・純水・採水容器,1,1000,3000,標準液温度表必須。海水付近50mS/cm級で別途検証する,概算1000〜3000,

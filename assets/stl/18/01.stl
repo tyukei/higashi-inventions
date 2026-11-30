@@ -1,0 +1,1318 @@
+solid z80_tray_mm
+ facet normal 0.0 0.9999999403953552 0.0
+  outer loop
+   vertex 2.0 177.8000030517578 0.0
+   vertex 2.0 177.8000030517578 3.0
+   vertex 169.10000610351562 177.8000030517578 3.0
+  endloop
+ endfacet
+ facet normal 0.0 0.9999999403953552 -0.0
+  outer loop
+   vertex 2.0 177.8000030517578 0.0
+   vertex 169.10000610351562 177.8000030517578 3.0
+   vertex 169.10000610351562 177.8000030517578 0.0
+  endloop
+ endfacet
+ facet normal -0.0 -0.0 -1.0
+  outer loop
+   vertex 2.0 175.8000030517578 0.0
+   vertex 2.0 177.8000030517578 0.0
+   vertex 169.10000610351562 177.8000030517578 0.0
+  endloop
+ endfacet
+ facet normal -0.0 0.0 -1.0
+  outer loop
+   vertex 2.0 175.8000030517578 0.0
+   vertex 169.10000610351562 177.8000030517578 0.0
+   vertex 169.10000610351562 175.8000030517578 0.0
+  endloop
+ endfacet
+ facet normal -1.0 -0.0 -0.0
+  outer loop
+   vertex 0.0 2.0 0.0
+   vertex 0.0 2.0 3.0
+   vertex 0.0 58.599998474121094 3.0
+  endloop
+ endfacet
+ facet normal -1.0 -0.0 0.0
+  outer loop
+   vertex 0.0 2.0 0.0
+   vertex 0.0 58.599998474121094 3.0
+   vertex 0.0 58.599998474121094 0.0
+  endloop
+ endfacet
+ facet normal -0.0 -0.0 -1.0
+  outer loop
+   vertex 0.0 2.0 0.0
+   vertex 0.0 58.599998474121094 0.0
+   vertex 2.0 58.599998474121094 0.0
+  endloop
+ endfacet
+ facet normal -0.0 0.0 -1.0
+  outer loop
+   vertex 0.0 2.0 0.0
+   vertex 2.0 58.599998474121094 0.0
+   vertex 2.0 2.0 0.0
+  endloop
+ endfacet
+ facet normal 1.0 0.0 0.0
+  outer loop
+   vertex 171.10000610351562 2.0 0.0
+   vertex 171.10000610351562 58.599998474121094 0.0
+   vertex 171.10000610351562 58.599998474121094 3.0
+  endloop
+ endfacet
+ facet normal 1.0 -0.0 0.0
+  outer loop
+   vertex 171.10000610351562 2.0 0.0
+   vertex 171.10000610351562 58.599998474121094 3.0
+   vertex 171.10000610351562 2.0 3.0
+  endloop
+ endfacet
+ facet normal -0.0 -0.0 -1.0
+  outer loop
+   vertex 169.10000610351562 2.0 0.0
+   vertex 169.10000610351562 58.599998474121094 0.0
+   vertex 171.10000610351562 58.599998474121094 0.0
+  endloop
+ endfacet
+ facet normal -0.0 0.0 -1.0
+  outer loop
+   vertex 169.10000610351562 2.0 0.0
+   vertex 171.10000610351562 58.599998474121094 0.0
+   vertex 171.10000610351562 2.0 0.0
+  endloop
+ endfacet
+ facet normal -1.0 -0.0 -0.0
+  outer loop
+   vertex 0.0 60.599998474121094 0.0
+   vertex 0.0 60.599998474121094 3.0
+   vertex 0.0 117.19999694824219 3.0
+  endloop
+ endfacet
+ facet normal -1.0 -0.0 0.0
+  outer loop
+   vertex 0.0 60.599998474121094 0.0
+   vertex 0.0 117.19999694824219 3.0
+   vertex 0.0 117.19999694824219 0.0
+  endloop
+ endfacet
+ facet normal -0.0 -0.0 -1.0
+  outer loop
+   vertex 0.0 60.599998474121094 0.0
+   vertex 0.0 117.19999694824219 0.0
+   vertex 2.0 117.19999694824219 0.0
+  endloop
+ endfacet
+ facet normal -0.0 0.0 -1.0
+  outer loop
+   vertex 0.0 60.599998474121094 0.0
+   vertex 2.0 117.19999694824219 0.0
+   vertex 2.0 60.599998474121094 0.0
+  endloop
+ endfacet
+ facet normal -1.0 -0.0 -0.0
+  outer loop
+   vertex 169.10000610351562 119.19999694824219 3.0
+   vertex 169.10000610351562 119.19999694824219 6.0
+   vertex 169.10000610351562 175.8000030517578 6.0
+  endloop
+ endfacet
+ facet normal -1.0 -0.0 0.0
+  outer loop
+   vertex 169.10000610351562 119.19999694824219 3.0
+   vertex 169.10000610351562 175.8000030517578 6.0
+   vertex 169.10000610351562 175.8000030517578 3.0
+  endloop
+ endfacet
+ facet normal 1.0 0.0 0.0
+  outer loop
+   vertex 171.10000610351562 119.19999694824219 3.0
+   vertex 171.10000610351562 175.8000030517578 3.0
+   vertex 171.10000610351562 175.8000030517578 6.0
+  endloop
+ endfacet
+ facet normal 1.0 -0.0 0.0
+  outer loop
+   vertex 171.10000610351562 119.19999694824219 3.0
+   vertex 171.10000610351562 175.8000030517578 6.0
+   vertex 171.10000610351562 119.19999694824219 6.0
+  endloop
+ endfacet
+ facet normal 0.0 0.0 1.0
+  outer loop
+   vertex 169.10000610351562 119.19999694824219 6.0
+   vertex 171.10000610351562 119.19999694824219 6.0
+   vertex 171.10000610351562 175.8000030517578 6.0
+  endloop
+ endfacet
+ facet normal -0.0 0.0 1.0
+  outer loop
+   vertex 169.10000610351562 119.19999694824219 6.0
+   vertex 171.10000610351562 175.8000030517578 6.0
+   vertex 169.10000610351562 175.8000030517578 6.0
+  endloop
+ endfacet
+ facet normal -0.0 -0.0 -1.0
+  outer loop
+   vertex 2.0 60.599998474121094 0.0
+   vertex 2.0 117.19999694824219 0.0
+   vertex 169.10000610351562 117.19999694824219 0.0
+  endloop
+ endfacet
+ facet normal -0.0 0.0 -1.0
+  outer loop
+   vertex 2.0 60.599998474121094 0.0
+   vertex 169.10000610351562 117.19999694824219 0.0
+   vertex 169.10000610351562 60.599998474121094 0.0
+  endloop
+ endfacet
+ facet normal 0.0 0.0 1.0
+  outer loop
+   vertex 2.0 60.599998474121094 3.0
+   vertex 169.10000610351562 60.599998474121094 3.0
+   vertex 169.10000610351562 117.19999694824219 3.0
+  endloop
+ endfacet
+ facet normal -0.0 0.0 1.0
+  outer loop
+   vertex 2.0 60.599998474121094 3.0
+   vertex 169.10000610351562 117.19999694824219 3.0
+   vertex 2.0 117.19999694824219 3.0
+  endloop
+ endfacet
+ facet normal -1.0 -0.0 -0.0
+  outer loop
+   vertex 0.0 0.0 3.0
+   vertex 0.0 0.0 6.0
+   vertex 0.0 2.0 6.0
+  endloop
+ endfacet
+ facet normal -1.0 -0.0 0.0
+  outer loop
+   vertex 0.0 0.0 3.0
+   vertex 0.0 2.0 6.0
+   vertex 0.0 2.0 3.0
+  endloop
+ endfacet
+ facet normal -0.0 -1.0 -0.0
+  outer loop
+   vertex 0.0 0.0 3.0
+   vertex 2.0 0.0 3.0
+   vertex 2.0 0.0 6.0
+  endloop
+ endfacet
+ facet normal 0.0 -1.0 -0.0
+  outer loop
+   vertex 0.0 0.0 3.0
+   vertex 2.0 0.0 6.0
+   vertex 0.0 0.0 6.0
+  endloop
+ endfacet
+ facet normal 0.0 0.0 1.0
+  outer loop
+   vertex 0.0 0.0 6.0
+   vertex 2.0 0.0 6.0
+   vertex 2.0 2.0 6.0
+  endloop
+ endfacet
+ facet normal -0.0 0.0 1.0
+  outer loop
+   vertex 0.0 0.0 6.0
+   vertex 2.0 2.0 6.0
+   vertex 0.0 2.0 6.0
+  endloop
+ endfacet
+ facet normal 1.0 0.0 0.0
+  outer loop
+   vertex 171.10000610351562 60.599998474121094 0.0
+   vertex 171.10000610351562 117.19999694824219 0.0
+   vertex 171.10000610351562 117.19999694824219 3.0
+  endloop
+ endfacet
+ facet normal 1.0 -0.0 0.0
+  outer loop
+   vertex 171.10000610351562 60.599998474121094 0.0
+   vertex 171.10000610351562 117.19999694824219 3.0
+   vertex 171.10000610351562 60.599998474121094 3.0
+  endloop
+ endfacet
+ facet normal -0.0 -0.0 -1.0
+  outer loop
+   vertex 169.10000610351562 60.599998474121094 0.0
+   vertex 169.10000610351562 117.19999694824219 0.0
+   vertex 171.10000610351562 117.19999694824219 0.0
+  endloop
+ endfacet
+ facet normal -0.0 0.0 -1.0
+  outer loop
+   vertex 169.10000610351562 60.599998474121094 0.0
+   vertex 171.10000610351562 117.19999694824219 0.0
+   vertex 171.10000610351562 60.599998474121094 0.0
+  endloop
+ endfacet
+ facet normal -1.0 -0.0 -0.0
+  outer loop
+   vertex 0.0 58.599998474121094 3.0
+   vertex 0.0 58.599998474121094 6.0
+   vertex 0.0 60.599998474121094 6.0
+  endloop
+ endfacet
+ facet normal -1.0 -0.0 0.0
+  outer loop
+   vertex 0.0 58.599998474121094 3.0
+   vertex 0.0 60.599998474121094 6.0
+   vertex 0.0 60.599998474121094 3.0
+  endloop
+ endfacet
+ facet normal 0.0 0.0 1.0
+  outer loop
+   vertex 0.0 58.599998474121094 6.0
+   vertex 2.0 58.599998474121094 6.0
+   vertex 2.0 60.599998474121094 6.0
+  endloop
+ endfacet
+ facet normal -0.0 0.0 1.0
+  outer loop
+   vertex 0.0 58.599998474121094 6.0
+   vertex 2.0 60.599998474121094 6.0
+   vertex 0.0 60.599998474121094 6.0
+  endloop
+ endfacet
+ facet normal -0.0 -0.9999999403953552 -0.0
+  outer loop
+   vertex 2.0 0.0 3.0
+   vertex 169.10000610351562 0.0 3.0
+   vertex 169.10000610351562 0.0 6.0
+  endloop
+ endfacet
+ facet normal 0.0 -0.9999999403953552 -0.0
+  outer loop
+   vertex 2.0 0.0 3.0
+   vertex 169.10000610351562 0.0 6.0
+   vertex 2.0 0.0 6.0
+  endloop
+ endfacet
+ facet normal 0.0 0.9999999403953552 0.0
+  outer loop
+   vertex 2.0 2.0 3.0
+   vertex 2.0 2.0 6.0
+   vertex 169.10000610351562 2.0 6.0
+  endloop
+ endfacet
+ facet normal 0.0 0.9999999403953552 -0.0
+  outer loop
+   vertex 2.0 2.0 3.0
+   vertex 169.10000610351562 2.0 6.0
+   vertex 169.10000610351562 2.0 3.0
+  endloop
+ endfacet
+ facet normal 0.0 0.0 1.0
+  outer loop
+   vertex 2.0 0.0 6.0
+   vertex 169.10000610351562 0.0 6.0
+   vertex 169.10000610351562 2.0 6.0
+  endloop
+ endfacet
+ facet normal -0.0 0.0 1.0
+  outer loop
+   vertex 2.0 0.0 6.0
+   vertex 169.10000610351562 2.0 6.0
+   vertex 2.0 2.0 6.0
+  endloop
+ endfacet
+ facet normal -0.0 -0.0 -1.0
+  outer loop
+   vertex 2.0 2.0 0.0
+   vertex 2.0 58.599998474121094 0.0
+   vertex 169.10000610351562 58.599998474121094 0.0
+  endloop
+ endfacet
+ facet normal -0.0 0.0 -1.0
+  outer loop
+   vertex 2.0 2.0 0.0
+   vertex 169.10000610351562 58.599998474121094 0.0
+   vertex 169.10000610351562 2.0 0.0
+  endloop
+ endfacet
+ facet normal 0.0 0.0 1.0
+  outer loop
+   vertex 2.0 2.0 3.0
+   vertex 169.10000610351562 2.0 3.0
+   vertex 169.10000610351562 58.599998474121094 3.0
+  endloop
+ endfacet
+ facet normal -0.0 0.0 1.0
+  outer loop
+   vertex 2.0 2.0 3.0
+   vertex 169.10000610351562 58.599998474121094 3.0
+   vertex 2.0 58.599998474121094 3.0
+  endloop
+ endfacet
+ facet normal -1.0 -0.0 -0.0
+  outer loop
+   vertex 0.0 117.19999694824219 3.0
+   vertex 0.0 117.19999694824219 6.0
+   vertex 0.0 119.19999694824219 6.0
+  endloop
+ endfacet
+ facet normal -1.0 -0.0 0.0
+  outer loop
+   vertex 0.0 117.19999694824219 3.0
+   vertex 0.0 119.19999694824219 6.0
+   vertex 0.0 119.19999694824219 3.0
+  endloop
+ endfacet
+ facet normal 0.0 0.0 1.0
+  outer loop
+   vertex 0.0 117.19999694824219 6.0
+   vertex 2.0 117.19999694824219 6.0
+   vertex 2.0 119.19999694824219 6.0
+  endloop
+ endfacet
+ facet normal -0.0 0.0 1.0
+  outer loop
+   vertex 0.0 117.19999694824219 6.0
+   vertex 2.0 119.19999694824219 6.0
+   vertex 0.0 119.19999694824219 6.0
+  endloop
+ endfacet
+ facet normal -1.0 -0.0 -0.0
+  outer loop
+   vertex 0.0 119.19999694824219 0.0
+   vertex 0.0 119.19999694824219 3.0
+   vertex 0.0 175.8000030517578 3.0
+  endloop
+ endfacet
+ facet normal -1.0 -0.0 0.0
+  outer loop
+   vertex 0.0 119.19999694824219 0.0
+   vertex 0.0 175.8000030517578 3.0
+   vertex 0.0 175.8000030517578 0.0
+  endloop
+ endfacet
+ facet normal -0.0 -0.0 -1.0
+  outer loop
+   vertex 0.0 119.19999694824219 0.0
+   vertex 0.0 175.8000030517578 0.0
+   vertex 2.0 175.8000030517578 0.0
+  endloop
+ endfacet
+ facet normal -0.0 0.0 -1.0
+  outer loop
+   vertex 0.0 119.19999694824219 0.0
+   vertex 2.0 175.8000030517578 0.0
+   vertex 2.0 119.19999694824219 0.0
+  endloop
+ endfacet
+ facet normal -1.0 -0.0 -0.0
+  outer loop
+   vertex 0.0 175.8000030517578 3.0
+   vertex 0.0 175.8000030517578 6.0
+   vertex 0.0 177.8000030517578 6.0
+  endloop
+ endfacet
+ facet normal -1.0 -0.0 0.0
+  outer loop
+   vertex 0.0 175.8000030517578 3.0
+   vertex 0.0 177.8000030517578 6.0
+   vertex 0.0 177.8000030517578 3.0
+  endloop
+ endfacet
+ facet normal 0.0 1.0 0.0
+  outer loop
+   vertex 0.0 177.8000030517578 3.0
+   vertex 0.0 177.8000030517578 6.0
+   vertex 2.0 177.8000030517578 6.0
+  endloop
+ endfacet
+ facet normal 0.0 1.0 -0.0
+  outer loop
+   vertex 0.0 177.8000030517578 3.0
+   vertex 2.0 177.8000030517578 6.0
+   vertex 2.0 177.8000030517578 3.0
+  endloop
+ endfacet
+ facet normal 0.0 0.0 1.0
+  outer loop
+   vertex 0.0 175.8000030517578 6.0
+   vertex 2.0 175.8000030517578 6.0
+   vertex 2.0 177.8000030517578 6.0
+  endloop
+ endfacet
+ facet normal -0.0 0.0 1.0
+  outer loop
+   vertex 0.0 175.8000030517578 6.0
+   vertex 2.0 177.8000030517578 6.0
+   vertex 0.0 177.8000030517578 6.0
+  endloop
+ endfacet
+ facet normal -0.0 -0.0 -1.0
+  outer loop
+   vertex 2.0 119.19999694824219 0.0
+   vertex 2.0 175.8000030517578 0.0
+   vertex 169.10000610351562 175.8000030517578 0.0
+  endloop
+ endfacet
+ facet normal -0.0 0.0 -1.0
+  outer loop
+   vertex 2.0 119.19999694824219 0.0
+   vertex 169.10000610351562 175.8000030517578 0.0
+   vertex 169.10000610351562 119.19999694824219 0.0
+  endloop
+ endfacet
+ facet normal 0.0 0.0 1.0
+  outer loop
+   vertex 2.0 119.19999694824219 3.0
+   vertex 169.10000610351562 119.19999694824219 3.0
+   vertex 169.10000610351562 175.8000030517578 3.0
+  endloop
+ endfacet
+ facet normal -0.0 0.0 1.0
+  outer loop
+   vertex 2.0 119.19999694824219 3.0
+   vertex 169.10000610351562 175.8000030517578 3.0
+   vertex 2.0 175.8000030517578 3.0
+  endloop
+ endfacet
+ facet normal 1.0 0.0 0.0
+  outer loop
+   vertex 171.10000610351562 0.0 3.0
+   vertex 171.10000610351562 2.0 3.0
+   vertex 171.10000610351562 2.0 6.0
+  endloop
+ endfacet
+ facet normal 1.0 -0.0 0.0
+  outer loop
+   vertex 171.10000610351562 0.0 3.0
+   vertex 171.10000610351562 2.0 6.0
+   vertex 171.10000610351562 0.0 6.0
+  endloop
+ endfacet
+ facet normal -0.0 -1.0 -0.0
+  outer loop
+   vertex 169.10000610351562 0.0 3.0
+   vertex 171.10000610351562 0.0 3.0
+   vertex 171.10000610351562 0.0 6.0
+  endloop
+ endfacet
+ facet normal 0.0 -1.0 -0.0
+  outer loop
+   vertex 169.10000610351562 0.0 3.0
+   vertex 171.10000610351562 0.0 6.0
+   vertex 169.10000610351562 0.0 6.0
+  endloop
+ endfacet
+ facet normal 0.0 0.0 1.0
+  outer loop
+   vertex 169.10000610351562 0.0 6.0
+   vertex 171.10000610351562 0.0 6.0
+   vertex 171.10000610351562 2.0 6.0
+  endloop
+ endfacet
+ facet normal -0.0 0.0 1.0
+  outer loop
+   vertex 169.10000610351562 0.0 6.0
+   vertex 171.10000610351562 2.0 6.0
+   vertex 169.10000610351562 2.0 6.0
+  endloop
+ endfacet
+ facet normal 1.0 0.0 0.0
+  outer loop
+   vertex 171.10000610351562 58.599998474121094 3.0
+   vertex 171.10000610351562 60.599998474121094 3.0
+   vertex 171.10000610351562 60.599998474121094 6.0
+  endloop
+ endfacet
+ facet normal 1.0 -0.0 0.0
+  outer loop
+   vertex 171.10000610351562 58.599998474121094 3.0
+   vertex 171.10000610351562 60.599998474121094 6.0
+   vertex 171.10000610351562 58.599998474121094 6.0
+  endloop
+ endfacet
+ facet normal 0.0 0.0 1.0
+  outer loop
+   vertex 169.10000610351562 58.599998474121094 6.0
+   vertex 171.10000610351562 58.599998474121094 6.0
+   vertex 171.10000610351562 60.599998474121094 6.0
+  endloop
+ endfacet
+ facet normal -0.0 0.0 1.0
+  outer loop
+   vertex 169.10000610351562 58.599998474121094 6.0
+   vertex 171.10000610351562 60.599998474121094 6.0
+   vertex 169.10000610351562 60.599998474121094 6.0
+  endloop
+ endfacet
+ facet normal 1.0 0.0 0.0
+  outer loop
+   vertex 171.10000610351562 119.19999694824219 0.0
+   vertex 171.10000610351562 175.8000030517578 0.0
+   vertex 171.10000610351562 175.8000030517578 3.0
+  endloop
+ endfacet
+ facet normal 1.0 -0.0 0.0
+  outer loop
+   vertex 171.10000610351562 119.19999694824219 0.0
+   vertex 171.10000610351562 175.8000030517578 3.0
+   vertex 171.10000610351562 119.19999694824219 3.0
+  endloop
+ endfacet
+ facet normal -0.0 -0.0 -1.0
+  outer loop
+   vertex 169.10000610351562 119.19999694824219 0.0
+   vertex 169.10000610351562 175.8000030517578 0.0
+   vertex 171.10000610351562 175.8000030517578 0.0
+  endloop
+ endfacet
+ facet normal -0.0 0.0 -1.0
+  outer loop
+   vertex 169.10000610351562 119.19999694824219 0.0
+   vertex 171.10000610351562 175.8000030517578 0.0
+   vertex 171.10000610351562 119.19999694824219 0.0
+  endloop
+ endfacet
+ facet normal -0.0 -0.9999999403953552 -0.0
+  outer loop
+   vertex 2.0 117.19999694824219 3.0
+   vertex 169.10000610351562 117.19999694824219 3.0
+   vertex 169.10000610351562 117.19999694824219 6.0
+  endloop
+ endfacet
+ facet normal 0.0 -0.9999999403953552 -0.0
+  outer loop
+   vertex 2.0 117.19999694824219 3.0
+   vertex 169.10000610351562 117.19999694824219 6.0
+   vertex 2.0 117.19999694824219 6.0
+  endloop
+ endfacet
+ facet normal 0.0 0.9999999403953552 0.0
+  outer loop
+   vertex 2.0 119.19999694824219 3.0
+   vertex 2.0 119.19999694824219 6.0
+   vertex 169.10000610351562 119.19999694824219 6.0
+  endloop
+ endfacet
+ facet normal 0.0 0.9999999403953552 -0.0
+  outer loop
+   vertex 2.0 119.19999694824219 3.0
+   vertex 169.10000610351562 119.19999694824219 6.0
+   vertex 169.10000610351562 119.19999694824219 3.0
+  endloop
+ endfacet
+ facet normal 0.0 0.0 1.0
+  outer loop
+   vertex 2.0 117.19999694824219 6.0
+   vertex 169.10000610351562 117.19999694824219 6.0
+   vertex 169.10000610351562 119.19999694824219 6.0
+  endloop
+ endfacet
+ facet normal -0.0 0.0 1.0
+  outer loop
+   vertex 2.0 117.19999694824219 6.0
+   vertex 169.10000610351562 119.19999694824219 6.0
+   vertex 2.0 119.19999694824219 6.0
+  endloop
+ endfacet
+ facet normal -0.0 -0.9999999403953552 -0.0
+  outer loop
+   vertex 2.0 58.599998474121094 3.0
+   vertex 169.10000610351562 58.599998474121094 3.0
+   vertex 169.10000610351562 58.599998474121094 6.0
+  endloop
+ endfacet
+ facet normal 0.0 -0.9999999403953552 -0.0
+  outer loop
+   vertex 2.0 58.599998474121094 3.0
+   vertex 169.10000610351562 58.599998474121094 6.0
+   vertex 2.0 58.599998474121094 6.0
+  endloop
+ endfacet
+ facet normal 0.0 0.9999999403953552 0.0
+  outer loop
+   vertex 2.0 60.599998474121094 3.0
+   vertex 2.0 60.599998474121094 6.0
+   vertex 169.10000610351562 60.599998474121094 6.0
+  endloop
+ endfacet
+ facet normal 0.0 0.9999999403953552 -0.0
+  outer loop
+   vertex 2.0 60.599998474121094 3.0
+   vertex 169.10000610351562 60.599998474121094 6.0
+   vertex 169.10000610351562 60.599998474121094 3.0
+  endloop
+ endfacet
+ facet normal 0.0 0.0 1.0
+  outer loop
+   vertex 2.0 58.599998474121094 6.0
+   vertex 169.10000610351562 58.599998474121094 6.0
+   vertex 169.10000610351562 60.599998474121094 6.0
+  endloop
+ endfacet
+ facet normal -0.0 0.0 1.0
+  outer loop
+   vertex 2.0 58.599998474121094 6.0
+   vertex 169.10000610351562 60.599998474121094 6.0
+   vertex 2.0 60.599998474121094 6.0
+  endloop
+ endfacet
+ facet normal 1.0 0.0 0.0
+  outer loop
+   vertex 171.10000610351562 175.8000030517578 3.0
+   vertex 171.10000610351562 177.8000030517578 3.0
+   vertex 171.10000610351562 177.8000030517578 6.0
+  endloop
+ endfacet
+ facet normal 1.0 -0.0 0.0
+  outer loop
+   vertex 171.10000610351562 175.8000030517578 3.0
+   vertex 171.10000610351562 177.8000030517578 6.0
+   vertex 171.10000610351562 175.8000030517578 6.0
+  endloop
+ endfacet
+ facet normal 0.0 1.0 0.0
+  outer loop
+   vertex 169.10000610351562 177.8000030517578 3.0
+   vertex 169.10000610351562 177.8000030517578 6.0
+   vertex 171.10000610351562 177.8000030517578 6.0
+  endloop
+ endfacet
+ facet normal 0.0 1.0 -0.0
+  outer loop
+   vertex 169.10000610351562 177.8000030517578 3.0
+   vertex 171.10000610351562 177.8000030517578 6.0
+   vertex 171.10000610351562 177.8000030517578 3.0
+  endloop
+ endfacet
+ facet normal 0.0 0.0 1.0
+  outer loop
+   vertex 169.10000610351562 175.8000030517578 6.0
+   vertex 171.10000610351562 175.8000030517578 6.0
+   vertex 171.10000610351562 177.8000030517578 6.0
+  endloop
+ endfacet
+ facet normal -0.0 0.0 1.0
+  outer loop
+   vertex 169.10000610351562 175.8000030517578 6.0
+   vertex 171.10000610351562 177.8000030517578 6.0
+   vertex 169.10000610351562 177.8000030517578 6.0
+  endloop
+ endfacet
+ facet normal -1.0 -0.0 -0.0
+  outer loop
+   vertex 0.0 58.599998474121094 0.0
+   vertex 0.0 58.599998474121094 3.0
+   vertex 0.0 60.599998474121094 3.0
+  endloop
+ endfacet
+ facet normal -1.0 -0.0 0.0
+  outer loop
+   vertex 0.0 58.599998474121094 0.0
+   vertex 0.0 60.599998474121094 3.0
+   vertex 0.0 60.599998474121094 0.0
+  endloop
+ endfacet
+ facet normal -0.0 -0.0 -1.0
+  outer loop
+   vertex 0.0 58.599998474121094 0.0
+   vertex 0.0 60.599998474121094 0.0
+   vertex 2.0 60.599998474121094 0.0
+  endloop
+ endfacet
+ facet normal -0.0 0.0 -1.0
+  outer loop
+   vertex 0.0 58.599998474121094 0.0
+   vertex 2.0 60.599998474121094 0.0
+   vertex 2.0 58.599998474121094 0.0
+  endloop
+ endfacet
+ facet normal -1.0 -0.0 -0.0
+  outer loop
+   vertex 0.0 0.0 0.0
+   vertex 0.0 0.0 3.0
+   vertex 0.0 2.0 3.0
+  endloop
+ endfacet
+ facet normal -1.0 -0.0 0.0
+  outer loop
+   vertex 0.0 0.0 0.0
+   vertex 0.0 2.0 3.0
+   vertex 0.0 2.0 0.0
+  endloop
+ endfacet
+ facet normal -0.0 -1.0 -0.0
+  outer loop
+   vertex 0.0 0.0 0.0
+   vertex 2.0 0.0 0.0
+   vertex 2.0 0.0 3.0
+  endloop
+ endfacet
+ facet normal 0.0 -1.0 -0.0
+  outer loop
+   vertex 0.0 0.0 0.0
+   vertex 2.0 0.0 3.0
+   vertex 0.0 0.0 3.0
+  endloop
+ endfacet
+ facet normal -0.0 -0.0 -1.0
+  outer loop
+   vertex 0.0 0.0 0.0
+   vertex 0.0 2.0 0.0
+   vertex 2.0 2.0 0.0
+  endloop
+ endfacet
+ facet normal -0.0 0.0 -1.0
+  outer loop
+   vertex 0.0 0.0 0.0
+   vertex 2.0 2.0 0.0
+   vertex 2.0 0.0 0.0
+  endloop
+ endfacet
+ facet normal 1.0 0.0 0.0
+  outer loop
+   vertex 171.10000610351562 117.19999694824219 3.0
+   vertex 171.10000610351562 119.19999694824219 3.0
+   vertex 171.10000610351562 119.19999694824219 6.0
+  endloop
+ endfacet
+ facet normal 1.0 -0.0 0.0
+  outer loop
+   vertex 171.10000610351562 117.19999694824219 3.0
+   vertex 171.10000610351562 119.19999694824219 6.0
+   vertex 171.10000610351562 117.19999694824219 6.0
+  endloop
+ endfacet
+ facet normal 0.0 0.0 1.0
+  outer loop
+   vertex 169.10000610351562 117.19999694824219 6.0
+   vertex 171.10000610351562 117.19999694824219 6.0
+   vertex 171.10000610351562 119.19999694824219 6.0
+  endloop
+ endfacet
+ facet normal -0.0 0.0 1.0
+  outer loop
+   vertex 169.10000610351562 117.19999694824219 6.0
+   vertex 171.10000610351562 119.19999694824219 6.0
+   vertex 169.10000610351562 119.19999694824219 6.0
+  endloop
+ endfacet
+ facet normal -1.0 -0.0 -0.0
+  outer loop
+   vertex 0.0 117.19999694824219 0.0
+   vertex 0.0 117.19999694824219 3.0
+   vertex 0.0 119.19999694824219 3.0
+  endloop
+ endfacet
+ facet normal -1.0 -0.0 0.0
+  outer loop
+   vertex 0.0 117.19999694824219 0.0
+   vertex 0.0 119.19999694824219 3.0
+   vertex 0.0 119.19999694824219 0.0
+  endloop
+ endfacet
+ facet normal -0.0 -0.0 -1.0
+  outer loop
+   vertex 0.0 117.19999694824219 0.0
+   vertex 0.0 119.19999694824219 0.0
+   vertex 2.0 119.19999694824219 0.0
+  endloop
+ endfacet
+ facet normal -0.0 0.0 -1.0
+  outer loop
+   vertex 0.0 117.19999694824219 0.0
+   vertex 2.0 119.19999694824219 0.0
+   vertex 2.0 117.19999694824219 0.0
+  endloop
+ endfacet
+ facet normal -0.0 -0.9999999403953552 -0.0
+  outer loop
+   vertex 2.0 0.0 0.0
+   vertex 169.10000610351562 0.0 0.0
+   vertex 169.10000610351562 0.0 3.0
+  endloop
+ endfacet
+ facet normal 0.0 -0.9999999403953552 -0.0
+  outer loop
+   vertex 2.0 0.0 0.0
+   vertex 169.10000610351562 0.0 3.0
+   vertex 2.0 0.0 3.0
+  endloop
+ endfacet
+ facet normal -0.0 -0.0 -1.0
+  outer loop
+   vertex 2.0 0.0 0.0
+   vertex 2.0 2.0 0.0
+   vertex 169.10000610351562 2.0 0.0
+  endloop
+ endfacet
+ facet normal -0.0 0.0 -1.0
+  outer loop
+   vertex 2.0 0.0 0.0
+   vertex 169.10000610351562 2.0 0.0
+   vertex 169.10000610351562 0.0 0.0
+  endloop
+ endfacet
+ facet normal -1.0 -0.0 -0.0
+  outer loop
+   vertex 0.0 175.8000030517578 0.0
+   vertex 0.0 175.8000030517578 3.0
+   vertex 0.0 177.8000030517578 3.0
+  endloop
+ endfacet
+ facet normal -1.0 -0.0 0.0
+  outer loop
+   vertex 0.0 175.8000030517578 0.0
+   vertex 0.0 177.8000030517578 3.0
+   vertex 0.0 177.8000030517578 0.0
+  endloop
+ endfacet
+ facet normal 0.0 1.0 0.0
+  outer loop
+   vertex 0.0 177.8000030517578 0.0
+   vertex 0.0 177.8000030517578 3.0
+   vertex 2.0 177.8000030517578 3.0
+  endloop
+ endfacet
+ facet normal 0.0 1.0 -0.0
+  outer loop
+   vertex 0.0 177.8000030517578 0.0
+   vertex 2.0 177.8000030517578 3.0
+   vertex 2.0 177.8000030517578 0.0
+  endloop
+ endfacet
+ facet normal -0.0 -0.0 -1.0
+  outer loop
+   vertex 0.0 175.8000030517578 0.0
+   vertex 0.0 177.8000030517578 0.0
+   vertex 2.0 177.8000030517578 0.0
+  endloop
+ endfacet
+ facet normal -0.0 0.0 -1.0
+  outer loop
+   vertex 0.0 175.8000030517578 0.0
+   vertex 2.0 177.8000030517578 0.0
+   vertex 2.0 175.8000030517578 0.0
+  endloop
+ endfacet
+ facet normal 1.0 0.0 0.0
+  outer loop
+   vertex 171.10000610351562 0.0 0.0
+   vertex 171.10000610351562 2.0 0.0
+   vertex 171.10000610351562 2.0 3.0
+  endloop
+ endfacet
+ facet normal 1.0 -0.0 0.0
+  outer loop
+   vertex 171.10000610351562 0.0 0.0
+   vertex 171.10000610351562 2.0 3.0
+   vertex 171.10000610351562 0.0 3.0
+  endloop
+ endfacet
+ facet normal -0.0 -1.0 -0.0
+  outer loop
+   vertex 169.10000610351562 0.0 0.0
+   vertex 171.10000610351562 0.0 0.0
+   vertex 171.10000610351562 0.0 3.0
+  endloop
+ endfacet
+ facet normal 0.0 -1.0 -0.0
+  outer loop
+   vertex 169.10000610351562 0.0 0.0
+   vertex 171.10000610351562 0.0 3.0
+   vertex 169.10000610351562 0.0 3.0
+  endloop
+ endfacet
+ facet normal -0.0 -0.0 -1.0
+  outer loop
+   vertex 169.10000610351562 0.0 0.0
+   vertex 169.10000610351562 2.0 0.0
+   vertex 171.10000610351562 2.0 0.0
+  endloop
+ endfacet
+ facet normal -0.0 0.0 -1.0
+  outer loop
+   vertex 169.10000610351562 0.0 0.0
+   vertex 171.10000610351562 2.0 0.0
+   vertex 171.10000610351562 0.0 0.0
+  endloop
+ endfacet
+ facet normal -0.0 -0.9999999403953552 -0.0
+  outer loop
+   vertex 2.0 175.8000030517578 3.0
+   vertex 169.10000610351562 175.8000030517578 3.0
+   vertex 169.10000610351562 175.8000030517578 6.0
+  endloop
+ endfacet
+ facet normal 0.0 -0.9999999403953552 -0.0
+  outer loop
+   vertex 2.0 175.8000030517578 3.0
+   vertex 169.10000610351562 175.8000030517578 6.0
+   vertex 2.0 175.8000030517578 6.0
+  endloop
+ endfacet
+ facet normal 0.0 0.9999999403953552 0.0
+  outer loop
+   vertex 2.0 177.8000030517578 3.0
+   vertex 2.0 177.8000030517578 6.0
+   vertex 169.10000610351562 177.8000030517578 6.0
+  endloop
+ endfacet
+ facet normal 0.0 0.9999999403953552 -0.0
+  outer loop
+   vertex 2.0 177.8000030517578 3.0
+   vertex 169.10000610351562 177.8000030517578 6.0
+   vertex 169.10000610351562 177.8000030517578 3.0
+  endloop
+ endfacet
+ facet normal 0.0 0.0 1.0
+  outer loop
+   vertex 2.0 175.8000030517578 6.0
+   vertex 169.10000610351562 175.8000030517578 6.0
+   vertex 169.10000610351562 177.8000030517578 6.0
+  endloop
+ endfacet
+ facet normal -0.0 0.0 1.0
+  outer loop
+   vertex 2.0 175.8000030517578 6.0
+   vertex 169.10000610351562 177.8000030517578 6.0
+   vertex 2.0 177.8000030517578 6.0
+  endloop
+ endfacet
+ facet normal 1.0 0.0 0.0
+  outer loop
+   vertex 171.10000610351562 58.599998474121094 0.0
+   vertex 171.10000610351562 60.599998474121094 0.0
+   vertex 171.10000610351562 60.599998474121094 3.0
+  endloop
+ endfacet
+ facet normal 1.0 -0.0 0.0
+  outer loop
+   vertex 171.10000610351562 58.599998474121094 0.0
+   vertex 171.10000610351562 60.599998474121094 3.0
+   vertex 171.10000610351562 58.599998474121094 3.0
+  endloop
+ endfacet
+ facet normal -0.0 -0.0 -1.0
+  outer loop
+   vertex 169.10000610351562 58.599998474121094 0.0
+   vertex 169.10000610351562 60.599998474121094 0.0
+   vertex 171.10000610351562 60.599998474121094 0.0
+  endloop
+ endfacet
+ facet normal -0.0 0.0 -1.0
+  outer loop
+   vertex 169.10000610351562 58.599998474121094 0.0
+   vertex 171.10000610351562 60.599998474121094 0.0
+   vertex 171.10000610351562 58.599998474121094 0.0
+  endloop
+ endfacet
+ facet normal -1.0 -0.0 -0.0
+  outer loop
+   vertex 0.0 2.0 3.0
+   vertex 0.0 2.0 6.0
+   vertex 0.0 58.599998474121094 6.0
+  endloop
+ endfacet
+ facet normal -1.0 -0.0 0.0
+  outer loop
+   vertex 0.0 2.0 3.0
+   vertex 0.0 58.599998474121094 6.0
+   vertex 0.0 58.599998474121094 3.0
+  endloop
+ endfacet
+ facet normal 1.0 0.0 0.0
+  outer loop
+   vertex 2.0 2.0 3.0
+   vertex 2.0 58.599998474121094 3.0
+   vertex 2.0 58.599998474121094 6.0
+  endloop
+ endfacet
+ facet normal 1.0 -0.0 0.0
+  outer loop
+   vertex 2.0 2.0 3.0
+   vertex 2.0 58.599998474121094 6.0
+   vertex 2.0 2.0 6.0
+  endloop
+ endfacet
+ facet normal 0.0 0.0 1.0
+  outer loop
+   vertex 0.0 2.0 6.0
+   vertex 2.0 2.0 6.0
+   vertex 2.0 58.599998474121094 6.0
+  endloop
+ endfacet
+ facet normal -0.0 0.0 1.0
+  outer loop
+   vertex 0.0 2.0 6.0
+   vertex 2.0 58.599998474121094 6.0
+   vertex 0.0 58.599998474121094 6.0
+  endloop
+ endfacet
+ facet normal -1.0 -0.0 -0.0
+  outer loop
+   vertex 169.10000610351562 2.0 3.0
+   vertex 169.10000610351562 2.0 6.0
+   vertex 169.10000610351562 58.599998474121094 6.0
+  endloop
+ endfacet
+ facet normal -1.0 -0.0 0.0
+  outer loop
+   vertex 169.10000610351562 2.0 3.0
+   vertex 169.10000610351562 58.599998474121094 6.0
+   vertex 169.10000610351562 58.599998474121094 3.0
+  endloop
+ endfacet
+ facet normal 1.0 0.0 0.0
+  outer loop
+   vertex 171.10000610351562 2.0 3.0
+   vertex 171.10000610351562 58.599998474121094 3.0
+   vertex 171.10000610351562 58.599998474121094 6.0
+  endloop
+ endfacet
+ facet normal 1.0 -0.0 0.0
+  outer loop
+   vertex 171.10000610351562 2.0 3.0
+   vertex 171.10000610351562 58.599998474121094 6.0
+   vertex 171.10000610351562 2.0 6.0
+  endloop
+ endfacet
+ facet normal 0.0 0.0 1.0
+  outer loop
+   vertex 169.10000610351562 2.0 6.0
+   vertex 171.10000610351562 2.0 6.0
+   vertex 171.10000610351562 58.599998474121094 6.0
+  endloop
+ endfacet
+ facet normal -0.0 0.0 1.0
+  outer loop
+   vertex 169.10000610351562 2.0 6.0
+   vertex 171.10000610351562 58.599998474121094 6.0
+   vertex 169.10000610351562 58.599998474121094 6.0
+  endloop
+ endfacet
+ facet normal -1.0 -0.0 -0.0
+  outer loop
+   vertex 0.0 60.599998474121094 3.0
+   vertex 0.0 60.599998474121094 6.0
+   vertex 0.0 117.19999694824219 6.0
+  endloop
+ endfacet
+ facet normal -1.0 -0.0 0.0
+  outer loop
+   vertex 0.0 60.599998474121094 3.0
+   vertex 0.0 117.19999694824219 6.0
+   vertex 0.0 117.19999694824219 3.0
+  endloop
+ endfacet
+ facet normal 1.0 0.0 0.0
+  outer loop
+   vertex 2.0 60.599998474121094 3.0
+   vertex 2.0 117.19999694824219 3.0
+   vertex 2.0 117.19999694824219 6.0
+  endloop
+ endfacet
+ facet normal 1.0 -0.0 0.0
+  outer loop
+   vertex 2.0 60.599998474121094 3.0
+   vertex 2.0 117.19999694824219 6.0
+   vertex 2.0 60.599998474121094 6.0
+  endloop
+ endfacet
+ facet normal 0.0 0.0 1.0
+  outer loop
+   vertex 0.0 60.599998474121094 6.0
+   vertex 2.0 60.599998474121094 6.0
+   vertex 2.0 117.19999694824219 6.0
+  endloop
+ endfacet
+ facet normal -0.0 0.0 1.0
+  outer loop
+   vertex 0.0 60.599998474121094 6.0
+   vertex 2.0 117.19999694824219 6.0
+   vertex 0.0 117.19999694824219 6.0
+  endloop
+ endfacet
+ facet normal -0.0 -0.0 -1.0
+  outer loop
+   vertex 2.0 58.599998474121094 0.0
+   vertex 2.0 60.599998474121094 0.0
+   vertex 169.10000610351562 60.599998474121094 0.0
+  endloop
+ endfacet
+ facet normal -0.0 0.0 -1.0
+  outer loop
+   vertex 2.0 58.599998474121094 0.0
+   vertex 169.10000610351562 60.599998474121094 0.0
+   vertex 169.10000610351562 58.599998474121094 0.0
+  endloop
+ endfacet
+ facet normal 1.0 0.0 0.0
+  outer loop
+   vertex 171.10000610351562 175.8000030517578 0.0
+   vertex 171.10000610351562 177.8000030517578 0.0
+   vertex 171.10000610351562 177.8000030517578 3.0
+  endloop
+ endfacet
+ facet normal 1.0 -0.0 0.0
+  outer loop
+   vertex 171.10000610351562 175.8000030517578 0.0
+   vertex 171.10000610351562 177.8000030517578 3.0
+   vertex 171.10000610351562 175.8000030517578 3.0
+  endloop
+ endfacet
+ facet normal 0.0 1.0 0.0
+  outer loop
+   vertex 169.10000610351562 177.8000030517578 0.0
+   vertex 169.10000610351562 177.8000030517578 3.0
+   vertex 171.10000610351562 177.8000030517578 3.0
+  endloop
+ endfacet
+ facet normal 0.0 1.0 -0.0
+  outer loop
+   vertex 169.10000610351562 177.8000030517578 0.0
+   vertex 171.10000610351562 177.8000030517578 3.0
+   vertex 171.10000610351562 177.8000030517578 0.0
+  endloop
+ endfacet
+ facet normal -0.0 -0.0 -1.0
+  outer loop
+   vertex 169.10000610351562 175.8000030517578 0.0
+   vertex 169.10000610351562 177.8000030517578 0.0
+   vertex 171.10000610351562 177.8000030517578 0.0
+  endloop
+ endfacet
+ facet normal -0.0 0.0 -1.0
+  outer loop
+   vertex 169.10000610351562 175.8000030517578 0.0
+   vertex 171.10000610351562 177.8000030517578 0.0
+   vertex 171.10000610351562 175.8000030517578 0.0
+  endloop
+ endfacet
+ facet normal -0.0 -0.0 -1.0
+  outer loop
+   vertex 2.0 117.19999694824219 0.0
+   vertex 2.0 119.19999694824219 0.0
+   vertex 169.10000610351562 119.19999694824219 0.0
+  endloop
+ endfacet
+ facet normal -0.0 0.0 -1.0
+  outer loop
+   vertex 2.0 117.19999694824219 0.0
+   vertex 169.10000610351562 119.19999694824219 0.0
+   vertex 169.10000610351562 117.19999694824219 0.0
+  endloop
+ endfacet
+ facet normal 1.0 0.0 0.0
+  outer loop
+   vertex 171.10000610351562 117.19999694824219 0.0
+   vertex 171.10000610351562 119.19999694824219 0.0
+   vertex 171.10000610351562 119.19999694824219 3.0
+  endloop
+ endfacet
+ facet normal 1.0 -0.0 0.0
+  outer loop
+   vertex 171.10000610351562 117.19999694824219 0.0
+   vertex 171.10000610351562 119.19999694824219 3.0
+   vertex 171.10000610351562 117.19999694824219 3.0
+  endloop
+ endfacet
+ facet normal -0.0 -0.0 -1.0
+  outer loop
+   vertex 169.10000610351562 117.19999694824219 0.0
+   vertex 169.10000610351562 119.19999694824219 0.0
+   vertex 171.10000610351562 119.19999694824219 0.0
+  endloop
+ endfacet
+ facet normal -0.0 0.0 -1.0
+  outer loop
+   vertex 169.10000610351562 117.19999694824219 0.0
+   vertex 171.10000610351562 119.19999694824219 0.0
+   vertex 171.10000610351562 117.19999694824219 0.0
+  endloop
+ endfacet
+ facet normal -1.0 -0.0 -0.0
+  outer loop
+   vertex 169.10000610351562 60.599998474121094 3.0
+   vertex 169.10000610351562 60.599998474121094 6.0
+   vertex 169.10000610351562 117.19999694824219 6.0
+  endloop
+ endfacet
+ facet normal -1.0 -0.0 0.0
+  outer loop
+   vertex 169.10000610351562 60.599998474121094 3.0
+   vertex 169.10000610351562 117.19999694824219 6.0
+   vertex 169.10000610351562 117.19999694824219 3.0
+  endloop
+ endfacet
+ facet normal 1.0 0.0 0.0
+  outer loop
+   vertex 171.10000610351562 60.599998474121094 3.0
+   vertex 171.10000610351562 117.19999694824219 3.0
+   vertex 171.10000610351562 117.19999694824219 6.0
+  endloop
+ endfacet
+ facet normal 1.0 -0.0 0.0
+  outer loop
+   vertex 171.10000610351562 60.599998474121094 3.0
+   vertex 171.10000610351562 117.19999694824219 6.0
+   vertex 171.10000610351562 60.599998474121094 6.0
+  endloop
+ endfacet
+ facet normal 0.0 0.0 1.0
+  outer loop
+   vertex 169.10000610351562 60.599998474121094 6.0
+   vertex 171.10000610351562 60.599998474121094 6.0
+   vertex 171.10000610351562 117.19999694824219 6.0
+  endloop
+ endfacet
+ facet normal -0.0 0.0 1.0
+  outer loop
+   vertex 169.10000610351562 60.599998474121094 6.0
+   vertex 171.10000610351562 117.19999694824219 6.0
+   vertex 169.10000610351562 117.19999694824219 6.0
+  endloop
+ endfacet
+ facet normal -1.0 -0.0 -0.0
+  outer loop
+   vertex 0.0 119.19999694824219 3.0
+   vertex 0.0 119.19999694824219 6.0
+   vertex 0.0 175.8000030517578 6.0
+  endloop
+ endfacet
+ facet normal -1.0 -0.0 0.0
+  outer loop
+   vertex 0.0 119.19999694824219 3.0
+   vertex 0.0 175.8000030517578 6.0
+   vertex 0.0 175.8000030517578 3.0
+  endloop
+ endfacet
+ facet normal 1.0 0.0 0.0
+  outer loop
+   vertex 2.0 119.19999694824219 3.0
+   vertex 2.0 175.8000030517578 3.0
+   vertex 2.0 175.8000030517578 6.0
+  endloop
+ endfacet
+ facet normal 1.0 -0.0 0.0
+  outer loop
+   vertex 2.0 119.19999694824219 3.0
+   vertex 2.0 175.8000030517578 6.0
+   vertex 2.0 119.19999694824219 6.0
+  endloop
+ endfacet
+ facet normal 0.0 0.0 1.0
+  outer loop
+   vertex 0.0 119.19999694824219 6.0
+   vertex 2.0 119.19999694824219 6.0
+   vertex 2.0 175.8000030517578 6.0
+  endloop
+ endfacet
+ facet normal -0.0 0.0 1.0
+  outer loop
+   vertex 0.0 119.19999694824219 6.0
+   vertex 2.0 175.8000030517578 6.0
+   vertex 0.0 175.8000030517578 6.0
+  endloop
+ endfacet
+endsolid z80_tray_mm
