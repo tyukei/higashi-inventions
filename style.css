@@ -241,6 +241,8 @@ body:has(dialog[open]) { overflow: hidden; }
   .filter-fields { right: auto; left: 0; }
   .grid-label { margin-top: 10px; }
   .card-model { aspect-ratio: 1; }
+  .compact-viewer .model-controls { gap: 4px; padding-inline: 4px; }
+  .compact-viewer .model-controls button { padding-inline: 4px; }
   .card-title { font-size: 14px; }
   .card-title a { padding: 9px; }
   dialog { margin: 0; width: 100%; max-width: 100%; max-height: 100dvh; height: 100dvh; border: 0; border-radius: 0; }
