@@ -122,8 +122,7 @@
   function cart(project, prepared) {
     const panel = element('section', undefined, 'shopping-panel');
     panel.id = 'akizuki-order';
-    panel.append(element('h3', '秋月電子の一括入力（1台分）'));
-    panel.append(element('p', '既存のかごを確認し、同じ販売コードがあれば不足分だけに調整してください。数量は秋月の販売単位です。かごへの送信は秋月の公式画面で行います。', 'explanation'));
+    panel.append(element('p', '1台分。かごに同じ品がある場合は、不足分に調整してください。', 'explanation'));
 
     const selection = element('div');
     const area = element('textarea');
@@ -144,14 +143,18 @@
         status.textContent = '選択しました。端末のコピー操作でコピーしてください。';
       }
     });
-    const openOrder = link('コード・数量を入力して秋月を開く', storeUrl);
-    actions.append(openOrder, copy, link('秋月の買い物かごを確認', cartUrl));
+    const openOrder = link('数量入りで秋月を開く', storeUrl);
+    actions.append(openOrder);
     const instructions = element('p', '秋月の入力欄を確認し、「買い物かごに入れる」を1回押して確認ダイアログを承認します。商品ごとの注意画面が出たら内容を確認します。入力欄が空なら一括コピーして貼り付けてください。送信後はかごの商品・数量・小計を確認します。同じ内容を再送信すると数量が加算されます。', 'explanation');
     const omitted = element('details', undefined, 'small-parts');
     const omittedSummary = element('summary');
     const omittedList = element('ul');
     omitted.append(omittedSummary, omittedList);
-    panel.append(selection, area, actions, status, instructions, omitted);
+    const availability = element("p", undefined, "explanation");
+    const breakdown = element("details", undefined, "small-parts");
+    breakdown.append(element("summary", "購入内訳・コードと数量"), selection, area, copy, status, instructions);
+    actions.append(link("秋月の買い物かごを確認", cartUrl));
+    panel.append(availability, actions, omitted, breakdown);
 
     panel.refreshCart = () => {
       const { ready, held } = plan(project, prepared);
@@ -160,12 +163,14 @@
       const order = new URL(storeUrl);
       if (ready.length) order.searchParams.set('regist_goods', area.value);
       openOrder.href = order.href;
-      openOrder.textContent = ready.length ? 'コード・数量を入力して秋月を開く ↗' : '秋月の販売コード一括入力を開く ↗';
+      openOrder.textContent = ready.length ? '数量入りで秋月を開く ↗' : '秋月の販売コード一括入力を開く ↗';
       area.hidden = !ready.length;
       copy.hidden = !ready.length;
       instructions.hidden = !ready.length;
       status.textContent = '';
       selection.replaceChildren();
+      availability.hidden = ready.length > 0;
+      availability.textContent = "一括入力できる確認済みの品はありません。";
       if (ready.length) {
         const list = element('ul');
         for (const { offer, needed, units } of ready) {
@@ -177,9 +182,8 @@
         }
         const total = ready.reduce((sum, { offer, units }) => sum + offer.priceJPY * units, 0);
         selection.append(list, element('p', '秋月で確認した品の小計 ' + money(total) + '（税込・送料別、' + date + '）', 'source'));
-      } else {
-        selection.append(element('p', 'この作品で今すぐ一括入力に使える確認済みの品はありません。', 'explanation'));
       }
+      breakdown.hidden = !ready.length;
       omitted.hidden = !held.length;
       omittedSummary.textContent = '一括入力に含めない品（' + held.length + '行）';
       omittedList.replaceChildren(...held.map(({ part, reason }) => {

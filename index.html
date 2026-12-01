@@ -2,22 +2,63 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>完成イメージ一覧 — 3D Mechanisms</title>
-<meta name="description" content="20の3D機構・筐体プロジェクトを、改訂設計の外観プレビューと組立イメージで見るギャラリー。">
-<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="planning.css"><link rel="stylesheet" href="experience.css"><link rel="stylesheet" href="workbench.css">
+<title>3D作品一覧</title>
+<meta name="description" content="3Dプリントで作る機構や筐体の作品一覧。設計、部品表、作り方を掲載しています。">
+<link rel="stylesheet" href="planning.css"><link rel="stylesheet" href="experience.css"><link rel="stylesheet" href="workbench.css"><link rel="stylesheet" href="style.css?v=chu77">
 </head>
 <body>
-<header><a class="brand" href="#">◈ <span>3D MECHANISMS</span></a><span class="edition">PROJECT ARCHIVE / 2026</span></header>
 <main>
-<section class="intro"><div><p class="eyebrow">DESIGN COLLECTION <span>01 — 20</span></p><h1>完成イメージから、<br>つくる計画へ。</h1><p class="lead">使用シーンと、回して見られる3D。<br>1台分の製作前監査と、秋月の一括入力。</p></div><div class="intro-side"><span class="big">20<span>PROJECTS</span></span><p>一覧で3Dを回し、詳細で使用シーンと組立を確認。<br>節約案と特許の検討状況もまとめました。</p><span class="small-note">使用シーンはAI生成画像。実機の写真ではありません。</span></div></section>
-<section id="budget-overview" class="budget-overview" aria-label="予算の比較"></section><section class="collection" aria-label="完成イメージ一覧">
-<div class="toolbar"><div class="tabs" role="group" aria-label="カテゴリ"><button class="active" data-filter="all" aria-pressed="true">すべて <span>20</span></button><button data-filter="robot" aria-pressed="false">ロボット・機構</button><button data-filter="case" aria-pressed="false">筐体・デバイス</button><button data-filter="music" aria-pressed="false">楽器</button></div><label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="プロジェクトを検索" aria-label="プロジェクトを検索"></label></div>
-<div class="view-options"><p class="list-model-note">一覧は3Dモデル。ドラッグで回転できます。<br>使用イメージと組立スライダーは詳細から。</p><label class="difficulty-filter">難易度 <select id="difficulty"><option value="all">すべて</option><option value="easy">入門・初級（1〜2）</option><option value="middle">中級（3）</option><option value="advanced">上級・研究（4〜5）</option></select></label></div><label class="budget-filter"><input type="checkbox" id="budget-filter"> 同じ機能範囲で予算上限1万円以内</label><p class="planning-note">Ender3 Proを使用する前提で、購入仕様と行合計予算を整理しました。商品表示額と設計上の予算枠を区別しています。EMGアームとPastaRobotの設計残件は詳細画面に明記しています。</p><div class="collection-heading"><h2>完成イメージ一覧</h2><span id="count" aria-live="polite">20 PROJECTS</span></div>
-<div id="grid" class="grid"></div><p id="empty" hidden>該当するプロジェクトはありません。検索語やカテゴリを変更してください。</p>
-</section>
-<aside class="archive-note"><span>ABOUT THIS ARCHIVE</span><p>2026年10月2〜5日の20案件を掲載。赤外線ポケベルZEN Rev Dは元チャットと保存データを照合して追加。チラーズカンの10月13日再検証出力は同じ案件として扱っています。白背景CGは元Blender形状から作成。EMGは元CADの配置とSTLから、PastaRobotは元の生成スクリプトから再構成。電子部品の簡略形状や分解表示を含みます。難易度は1＝単体印刷、2＝簡単な組立、3＝配線や機構調整、4＝複数分野の統合、5＝未選定部品や設計・検証が多い案件、を基準にした推定です。</p></aside>
+  <div class="gallery-heading">
+    <h1>3D作品一覧</h1>
+    <label class="search"><input id="search" type="search" placeholder="作品・部品を検索" aria-label="作品・部品を検索"></label>
+  </div>
+  <section aria-label="作品一覧">
+    <div class="gallery-filters">
+      <div class="tabs" role="group" aria-label="カテゴリ">
+        <button class="active" data-filter="all" aria-pressed="true">すべて</button>
+        <button data-filter="robot" aria-pressed="false">ロボット・機構</button>
+        <button data-filter="case" aria-pressed="false">筐体・デバイス</button>
+        <button data-filter="music" aria-pressed="false">楽器</button>
+      </div>
+      <details class="extra-filters">
+        <summary>絞り込み</summary>
+        <div class="filter-fields">
+          <label class="difficulty-filter">難易度 <select id="difficulty"><option value="all">すべて</option><option value="easy">入門・初級（1〜2）</option><option value="middle">中級（3）</option><option value="advanced">上級・研究（4〜5）</option></select></label>
+          <label class="budget-filter"><input type="checkbox" id="budget-filter"> 同じ機能で予算上限1万円以内</label>
+        </div>
+      </details>
+    </div>
+    <div class="grid-label"><span id="count" aria-live="polite"></span><span>設計3D · ドラッグで回転</span></div>
+    <div id="grid" class="grid"></div>
+    <p id="empty" hidden>該当する作品はありません。</p>
+  </section>
+  <details class="gallery-reference">
+    <summary>費用の比較</summary>
+    <div id="budget-overview"></div>
+  </details>
+  <details class="gallery-reference">
+    <summary>画像出典・難易度の基準</summary>
+    <p>白背景CGは元Blender形状から作成。EMGは元CADの配置とSTLから、PastaRobotは元の生成スクリプトから再構成しています。電子部品の簡略形状や分解表示を含みます。使用イメージはAI生成です。</p>
+    <p>難易度は1＝単体印刷、2＝簡単な組立、3＝配線や機構調整、4＝複数分野の統合、5＝未選定部品や設計・検証が多い作品、を基準にした推定です。</p>
+  </details>
 </main>
-<footer><span>3D MECHANISMS / IMAGE INDEX</span><span>製作前監査 2026.11.30</span></footer>
-<dialog id="detail" aria-labelledby="detail-title"><div class="dialog-bar"><span id="detail-number"></span><button id="close" aria-label="拡大表示を閉じる">閉じる ×</button></div><div id="detail-actions"></div><div id="detail-visual"></div><div class="detail-body"><p class="eyebrow" id="detail-category"></p><h2 id="detail-title"></h2><p id="detail-note"></p><div id="detail-planning"></div><p class="source" id="detail-source"></p><p class="source">CGは実機の写真ではありません。実機の完成・印刷適合を確認した表示ではありません。</p></div></dialog>
-<script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.js"}}</script><script src="data.js"></script><script src="fabrication-data.js"></script><script src="akizuki-catalog.js"></script><script src="fabrication.js"></script><script src="experience.js"></script><script src="card-models.js"></script><script src="workbench.js"></script><script src="planning-app.js"></script>
+<dialog id="detail" aria-labelledby="detail-title">
+  <div class="dialog-bar"><button id="close" autofocus>閉じる ×</button></div>
+  <div class="detail-intro">
+    <h2 id="detail-title"></h2>
+    <p id="detail-state"></p>
+    <nav class="detail-nav" aria-label="この作品の情報">
+      <button type="button" data-section="parts">部品</button>
+      <button type="button" data-section="purchase">秋月で購入</button>
+      <button type="button" data-section="making">作り方</button>
+      <a id="detail-download" class="work-button" download>設計データ</a>
+    </nav>
+  </div>
+  <div id="detail-visual"></div>
+  <div class="detail-body">
+    <p id="detail-note"></p>
+    <div id="detail-planning"></div>
+  </div>
+</dialog>
+<script type="importmap">{"imports":{"three":"./vendor/three/build/three.module.js"}}</script><script src="data.js"></script><script src="fabrication-data.js"></script><script src="akizuki-catalog.js"></script><script src="fabrication.js?v=chu77"></script><script src="experience.js?v=chu77"></script><script src="card-models.js?v=chu77"></script><script src="workbench.js?v=chu77"></script><script src="planning-app.js?v=chu77"></script>
 </body></html>

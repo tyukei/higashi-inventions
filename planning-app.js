@@ -1,26 +1,256 @@
 const categories={robot:'ロボット・機構',case:'筐体・デバイス',music:'楽器'};
 const robotIds=[3,4,6,8,9,12,16],musicIds=[11,15];
 const projects=window.PROJECTS.map(p=>({...Fabrication.update(p),category:robotIds.includes(p.id)?'robot':musicIds.includes(p.id)?'music':'case'}));
-let filter='all',mode='usage',difficulty='all';
+let filter='all', difficulty='all', activeProject=null;
 const grid=document.querySelector('#grid'),search=document.querySelector('#search'),dialog=document.querySelector('#detail');
 let checks={};try{checks=JSON.parse(localStorage.getItem('mechanisms-parts-v1')||'{}')||{};}catch{}
 function element(tag,className,text){const e=document.createElement(tag);if(className)e.className=className;if(text!==undefined)e.textContent=text;return e;}
 function price(p){const c=p.cost;return c.low===null?'要見積':c.low===c.high?'約 ¥'+c.low.toLocaleString('ja-JP'):'¥'+c.low.toLocaleString('ja-JP')+'〜'+c.high.toLocaleString('ja-JP');}
-function visual(p){const src=mode==='usage'?p.usageImage:mode==='studio'?p.studioImage:p.originalImage;if(src){const img=element('img');img.src=src;img.alt=p.title+(mode==='usage'?'のAI生成使用イメージ':mode==='studio'?'の白背景スタジオCG':'の元の設計プレビュー');img.loading='lazy';return img;}const missing=element('div','missing');missing.append(element('b',null,'▱'),element('span',null,'元のプレビュー画像は未収録'));return missing;}
 function exportList(p){const header=['プロジェクト','準備済み','品名・型番','数量・単位','価格情報（過去資料・仮予算を含む）','仕様・注意','購入先','出典','価格根拠','販売ページ掲載価格（税込・送料別、確認日時点）','販売単位','在庫（確認時）','価格確認日','確認した商品URL'];const rows=p.parts.map((x,i)=>[p.title,checks[p.id+':'+i]?'済':'未',x.name,x.qty,x.price,x.note,x.url,p.planningSource,x.priceSource||'購入予算',(x.offers||[]).map(o=>o.retailer+': '+o.priceJPY+'円').join(' / '),(x.offers||[]).map(o=>o.unitLabel||o.packSize+'個/販売単位').join(' / '),(x.offers||[]).map(o=>o.retailer+': '+o.status).join(' / '),(x.offers||[]).map(o=>o.checked).join(' / '),(x.offers||[]).map(o=>o.url).join(' / ')]);const quote=v=>'"'+String(v).replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"';const csv='\ufeff'+[header,...rows].map(row=>row.map(quote).join(',')).join('\r\n');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));const a=element('a');a.href=url;a.download='注文リスト-'+String(p.id).padStart(2,'0')+'.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);}
-function planning(p){const host=element('div');host.append(Fabrication.audit(p),Fabrication.cart(p,i=>!!checks[p.id+':'+i]),Workbench.board(p),Workbench.shopping(p,checks,(i,value)=>{checks[p.id+':'+i]=value;try{localStorage.setItem('mechanisms-parts-v1',JSON.stringify(checks));}catch{}},()=>exportList(p)),Workbench.prompts(p),Experience.panels(p));const readiness=element('section','readiness');readiness.append(element('h3',null,p.revision),element('strong','design-state',p.readiness.status));const done=element('ul');p.readiness.done.forEach(x=>done.append(element('li',null,x)));readiness.append(done,element('h4',null,'残っている確認・設計'));const remaining=element('ul');p.readiness.remaining.forEach(x=>remaining.append(element('li',null,x)));readiness.append(remaining);if(p.download){const a=element('a','download','試作用の設計・印刷データ ZIP ↓');a.href=p.download;a.download='';readiness.append(a);}readiness.append(element('p','source','プリンター：Ender3 Pro、220×220×250mm、ノズル0.4mmを前提。調整用試験片とスライス確認を先に行います。'));host.append(readiness);const summary=element('div','plan-summary');const cost=element('section');cost.append(element('h3',null,'制作費の目安'),element('p','cost-value',price(p)),element('span','basis',p.cost.basis),element('p','explanation',p.cost.scope),element('p','source',p.cost.date));const level=element('section');level.append(element('h3',null,'制作難易度（推定）'),element('p','level-value',p.difficulty.level+' / 5　'+p.difficulty.label),element('p','explanation',p.difficulty.reason));summary.append(cost,level);host.append(summary);
-const steps=element('section','steps');steps.append(element('h3',null,'制作の流れ'));const ol=element('ol');p.steps.forEach(s=>ol.append(element('li',null,s)));steps.append(ol);host.append(steps);
-const section=element('section','orders');const top=element('div','orders-title');top.append(element('h3',null,'部品・注文リスト'));const download=element('button','download','CSVをダウンロード ↓');download.type='button';download.addEventListener('click',()=>exportList(p));top.append(download);section.append(top,element('p','explanation','チェックは「準備済み」のメモです。このブラウザーに保存します。未選定・要見積の行は、仕様を確定してから調達してください。'));
-const wrap=element('div','table-wrap');const table=element('table');const head=element('thead');const tr=element('tr');['準備','品名・仕様','数量','価格・購入先'].forEach(t=>{const th=element('th',null,t);th.scope='col';tr.append(th);});head.append(tr);const body=element('tbody');p.parts.forEach((x,i)=>{const row=element('tr');const checkCell=element('td');const check=element('input');check.type='checkbox';check.disabled=true;check.checked=!!checks[p.id+':'+i];check.setAttribute('aria-label',x.name+'を準備済みにする');check.addEventListener('change',()=>{checks[p.id+':'+i]=check.checked;try{localStorage.setItem('mechanisms-parts-v1',JSON.stringify(checks));}catch{}});checkCell.append(check);const desc=element('td');desc.append(element('strong',null,x.name));if(x.note)desc.append(element('p','part-note',x.note));if(x.priceSource)desc.append(element('p','part-note','価格根拠：'+x.priceSource));const buy=element('td');buy.append(element('span',null,x.price));if(/^https:\/\//.test(x.url)){const a=element('a','buy-link','購入先・参考資料 ↗');a.href=x.url;a.target='_blank';a.rel='noopener noreferrer';buy.append(a);}row.append(checkCell,desc,element('td',null,x.qty),buy);body.append(row);});table.append(head,body);wrap.append(table);section.append(wrap,element('p','source','出典：'+p.planningSource+'。部品表がある案件は元資料を収録。それ以外は制作ガイドからの主要品の抜粋です。型番・数量の確定や消耗品の追加が必要な場合があります。'));const original=element('details','original-orders');original.append(element('summary',null,'元の全明細・実装位置を開く'),section);original.addEventListener('toggle',()=>{section.querySelectorAll('tbody input[type=checkbox]').forEach((c,i)=>c.checked=!!checks[p.id+':'+i]);});host.append(original);if(p.sources?.length){const refs=element('section','reference-links');refs.append(element('h3',null,'仕様・部品の一次資料'));for(const s of p.sources){const a=element('a','buy-link',s.title+' ↗');a.href=s.url;a.target='_blank';a.rel='noopener noreferrer';refs.append(a);}host.append(refs);}return host;}
-function openDetail(p){CardModels.suspend(true);document.querySelector('#detail-actions').replaceChildren(Workbench.actions(p));document.querySelector('#detail-number').textContent='PROJECT '+String(p.id).padStart(2,'0')+' / '+projects.length;document.querySelector('#detail-title').textContent=p.title;document.querySelector('#detail-category').textContent=categories[p.category];document.querySelector('#detail-note').textContent=p.note;document.querySelector('#detail-source').textContent=mode==='usage'?'画像：AI生成の使用イメージ（2026-10-18）':mode==='studio'?'画像：' + (p.id===12?'元のR0機構案（CFM-CM174適合済みの表示ではない）':p.revision) + 'のスタジオCG（2026-10-18）':p.sourceImage?'画像出典：'+p.sourceImage:'元のプレビュー画像はありません。白背景CGでモデルをご覧いただけます。';document.querySelector('#detail-visual').replaceChildren(Experience.media(p,mode));document.querySelector('#detail-planning').replaceChildren(planning(p));dialog.showModal();dialog.scrollTop=0;}
-function render(){const query=search.value.trim().toLocaleLowerCase();const shown=projects.filter(p=>(filter==='all'||p.category===filter)&&(!document.querySelector('#budget-filter').checked||(p.budget.fullFunction&&Number.isFinite(p.budget.high)&&p.budget.high<=10000))&&(difficulty==='all'||(difficulty==='easy'?p.difficulty.level<=2:difficulty==='middle'?p.difficulty.level===3:p.difficulty.level>=4))&&(!query||(p.title+' '+p.note+' '+categories[p.category]+' '+p.parts.map(x=>x.name).join(' ')).toLocaleLowerCase().includes(query)));CardModels.reset();grid.replaceChildren();for(const p of shown){const card=element('article','card');const button=element('div','card-model');CardModels.mount(button,p);const detail=element('button','detail-link','詳細・使用イメージ ↗');detail.type='button';detail.setAttribute('aria-label',p.title+'の詳細・使用イメージを開く');detail.addEventListener('click',()=>openDetail(p));const top=element('div','card-top');top.append(element('span',null,'NO. '+String(p.id).padStart(2,'0')),element('span',null,categories[p.category]));const meta=element('div','card-plan');const cost=element('div');cost.append(element('span','caption','制作費の目安'),element('strong',null,price(p)),element('small',null,p.cost.basis));const level=element('div');level.append(element('span','caption','難易度（推定）'),element('strong',null,p.difficulty.label+' '+p.difficulty.level+'/5'),element('small',null,'詳細・注文リスト ↗'));meta.append(cost,level);card.append(button,detail,element('p','card-next','次にすること：'+p.workbench.next),top,element('h3',null,p.title),element('p',p.id===3||p.id===12?'status-pill pending':'status-pill',p.readiness.status),meta,element('p','budget-card-note','1万円目標：'+p.budget.status));grid.append(card);}document.querySelector('#count').textContent=shown.length+' / '+projects.length+' PROJECTS';document.querySelector('#empty').hidden=shown.length!==0;}
-document.querySelectorAll('[data-filter]').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(t=>{t.classList.toggle('active',t===b);t.setAttribute('aria-pressed',String(t===b));});render();}));
-document.querySelectorAll('[data-mode]').forEach(b=>b.addEventListener('click',()=>{mode=b.dataset.mode;document.querySelectorAll('[data-mode]').forEach(t=>{t.classList.toggle('active',t===b);t.setAttribute('aria-pressed',String(t===b));});render();}));
-document.querySelector('#difficulty').addEventListener('change',e=>{difficulty=e.target.value;render();});search.addEventListener('input',render);document.querySelector('#close').addEventListener('click',()=>dialog.close());dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close();}});render();
 
+function disclosure(label, ...children) {
+  const details = element("details", "detail-section");
+  details.append(element("summary", null, label), ...children);
+  return details;
+}
+function planning(p) {
+  const parts = disclosure("部品", Workbench.shopping(p, checks, (i, value) => {
+    checks[p.id + ":" + i] = value;
+    try { localStorage.setItem("mechanisms-parts-v1", JSON.stringify(checks)); } catch {}
+  }, () => exportList(p)));
+  parts.id = "parts";
+
+  const purchase = disclosure("秋月で購入");
+  if (p.workbench.hold) purchase.append(element("p", "hold-note", p.workbench.hold));
+  purchase.append(Fabrication.cart(p, i => !!checks[p.id + ":" + i]));
+  purchase.id = "purchase";
+  purchase.open = true;
+
+  const steps = element("section", "steps");
+  const list = element("ol");
+  p.steps.forEach(step => list.append(element("li", null, step)));
+  steps.append(list);
+  const making = disclosure("作り方", steps, Workbench.progress(p));
+  making.id = "making";
+
+  const status = disclosure("適合・未確認事項", Fabrication.audit(p), designStatus(p));
+  const costAndLevel = disclosure("制作費・難易度", costSummary(p), Experience.panels(p));
+  return [
+    parts, purchase, making, status, disclosure("電子基板", Workbench.board(p)),
+    costAndLevel, references(p), disclosure("購入依頼の文面", Workbench.prompts(p))
+  ];
+}
+
+function designStatus(p) {
+  const section = element("section", "readiness");
+  const done = element("ul");
+  p.readiness.done.forEach(item => done.append(element("li", null, item)));
+  const remaining = element("ul");
+  p.readiness.remaining.forEach(item => remaining.append(element("li", null, item)));
+  section.append(
+    element("h3", null, p.revision),
+    element("strong", "design-state", p.readiness.status),
+    done,
+    element("h4", null, "残っている確認・設計"),
+    remaining,
+    element("p", "source", "プリンター：Ender3 Pro、220×220×250mm、ノズル0.4mmを前提。調整用試験片とスライス確認を先に行います。")
+  );
+  return section;
+}
+
+function costSummary(p) {
+  const summary = element("div", "plan-summary");
+  const cost = element("section");
+  cost.append(
+    element("h3", null, "制作費の目安"),
+    element("p", "cost-value", price(p)),
+    element("span", "basis", p.cost.basis),
+    element("p", "explanation", p.cost.scope),
+    element("p", "source", p.cost.date)
+  );
+  const level = element("section");
+  level.append(
+    element("h3", null, "制作難易度（推定）"),
+    element("p", "level-value", p.difficulty.level + " / 5　" + p.difficulty.label),
+    element("p", "explanation", p.difficulty.reason)
+  );
+  summary.append(cost, level);
+  return summary;
+}
+
+function references(p) {
+  const details = disclosure("全明細・出典");
+  const section = element("section", "orders");
+  const download = element("button", "download", "全明細CSVを保存");
+  download.type = "button";
+  download.addEventListener("click", () => exportList(p));
+  section.append(download, element("p", "explanation", "未選定・要見積の部品は、仕様を確定してから調達してください。"));
+
+  const wrap = element("div", "table-wrap");
+  const table = element("table");
+  const header = table.createTHead().insertRow();
+  for (const name of ["準備済み", "品名・仕様", "数量", "価格・購入先"]) {
+    const cell = element("th", null, name);
+    cell.scope = "col";
+    header.append(cell);
+  }
+  const body = table.createTBody();
+  const preparedCells = p.parts.map(part => {
+    const row = body.insertRow();
+    const prepared = row.insertCell();
+    const spec = row.insertCell();
+    spec.append(element("strong", null, part.name));
+    if (part.note) spec.append(element("p", "part-note", part.note));
+    if (part.priceSource) spec.append(element("p", "part-note", "価格根拠：" + part.priceSource));
+    row.insertCell().textContent = part.qty;
+    const buy = row.insertCell();
+    buy.textContent = part.price;
+    if (part.url?.startsWith("https://")) buy.append(referenceLink("購入先・参考資料", part.url));
+    return prepared;
+  });
+  details.addEventListener("toggle", () => {
+    if (!details.open) return;
+    preparedCells.forEach((cell, i) => {
+      cell.textContent = checks[p.id + ":" + i] ? "済" : "未";
+    });
+  });
+  wrap.append(table);
+  section.append(wrap, element("p", "source", "出典：" + p.planningSource +
+    "。部品表がある案件は元資料を収録。それ以外は制作ガイドからの主要品の抜粋です。型番・数量の確定や消耗品の追加が必要な場合があります。"));
+  details.append(section);
+  if (p.sources?.length) {
+    const sources = element("section", "reference-links");
+    sources.append(element("h3", null, "仕様・部品の一次資料"));
+    p.sources.forEach(source => sources.append(referenceLink(source.title, source.url)));
+    details.append(sources);
+  }
+  if (p.sourceImage) details.append(element("p", "source", "元の画像：" + p.sourceImage));
+  details.append(element("p", "source", "使用イメージ・白背景CGは2026年10月18日作成。"));
+  return details;
+}
+
+function referenceLink(label, url) {
+  const link = element("a", "buy-link", label + " ↗");
+  link.href = url;
+  link.target = "_blank";
+  link.rel = "noopener noreferrer";
+  return link;
+}
+
+function projectUrl(p) {
+  const url = new URL(location.href);
+  if (p) url.searchParams.set("project", p.id);
+  else url.searchParams.delete("project");
+  return url;
+}
+
+function openDetail(p) {
+  activeProject = p;
+  CardModels.suspend(true);
+  document.querySelector("#detail-title").textContent = p.title;
+  const state = p.readiness.status;
+  document.querySelector("#detail-state").textContent =
+    /実機/.test(state) ? state : state + " · 実機未確認";
+  document.querySelector("#detail-note").textContent = p.note;
+  const download = document.querySelector("#detail-download");
+  download.hidden = !p.download;
+  if (p.download) download.href = p.download;
+  document.querySelector("#detail-visual").replaceChildren(Experience.media(p, "studio"));
+  document.querySelector("#detail-planning").replaceChildren(...planning(p));
+  if (!dialog.open) dialog.showModal();
+  dialog.scrollTop = 0;
+}
+
+function syncLocation() {
+  const id = Number(new URLSearchParams(location.search).get("project"));
+  const project = projects.find(p => p.id === id);
+  if (project && project !== activeProject) openDetail(project);
+  if (!project && dialog.open) dialog.close();
+}
+
+function navigate(p) {
+  history.pushState({ galleryProject: p.id }, "", projectUrl(p));
+  syncLocation();
+}
+
+function render() {
+  const query = search.value.trim().toLocaleLowerCase();
+  const budgetOnly = document.querySelector("#budget-filter").checked;
+  const shown = projects.filter(p => {
+    const level = p.difficulty.level;
+    const group = level <= 2 ? "easy" : level === 3 ? "middle" : "advanced";
+    if (filter !== "all" && p.category !== filter) return false;
+    if (difficulty !== "all" && group !== difficulty) return false;
+    if (budgetOnly && !(p.budget.fullFunction && Number.isFinite(p.budget.high) && p.budget.high <= 10000)) return false;
+    const terms = [p.title, p.note, categories[p.category], ...p.parts.map(part => part.name)];
+    return terms.join(" ").toLocaleLowerCase().includes(query);
+  });
+
+  CardModels.reset();
+  grid.replaceChildren();
+  for (const p of shown) {
+    const card = element("article", "card");
+    const preview = element("div", "card-model");
+    CardModels.mount(preview, p);
+    const title = element("h2", "card-title");
+    const link = element("a", null, p.title);
+    link.href = projectUrl(p).href;
+    link.addEventListener("click", event => {
+      if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      navigate(p);
+    });
+    title.append(link);
+    card.append(preview, title);
+    grid.append(card);
+  }
+  document.querySelector("#count").textContent = shown.length + "件";
+  document.querySelector("#empty").hidden = shown.length !== 0;
+}
+
+document.querySelectorAll("[data-filter]").forEach(button => {
+  button.addEventListener("click", () => {
+    filter = button.dataset.filter;
+    document.querySelectorAll("[data-filter]").forEach(tab => {
+      tab.classList.toggle("active", tab === button);
+      tab.setAttribute("aria-pressed", String(tab === button));
+    });
+    render();
+  });
+});
+document.querySelectorAll("[data-section]").forEach(button => {
+  button.addEventListener("click", () => {
+    const section = document.getElementById(button.dataset.section);
+    section.open = true;
+    section.querySelector("summary").focus({ preventScroll: true });
+    section.scrollIntoView({ block: "start" });
+  });
+});
+document.querySelector("#difficulty").addEventListener("change", event => {
+  difficulty = event.target.value;
+  render();
+});
+search.addEventListener("input", render);
+document.querySelector("#budget-filter").addEventListener("change", render);
+
+document.querySelector("#close").addEventListener("click", () => dialog.close());
+dialog.addEventListener("click", event => {
+  if (event.target !== dialog) return;
+  const rect = dialog.getBoundingClientRect();
+  if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
+});
+dialog.addEventListener("close", () => {
+  if (dialog.open) return;
+  Experience.destroy();
+  CardModels.suspend(false);
+  if (Number(new URLSearchParams(location.search).get("project")) === activeProject?.id) {
+    if (history.state?.galleryProject === activeProject.id) history.back();
+    else history.replaceState(history.state, "", projectUrl());
+  }
+  activeProject = null;
+});
+window.addEventListener("popstate", syncLocation);
+window.addEventListener("projectopen", event => navigate(projects.find(p => p.id === event.detail)));
+render();
 Experience.overview(projects);
-document.querySelector('#budget-filter').addEventListener('change',render);
-window.addEventListener('projectopen',e=>openDetail(projects.find(p=>p.id===e.detail)));
-dialog.addEventListener('close',()=>{Experience.destroy();CardModels.suspend(false);});
-const requestedProject=Number(new URLSearchParams(location.search).get('project'));
-if(requestedProject){const selected=projects.find(p=>p.id===requestedProject);if(selected)openDetail(selected);}
+syncLocation();
